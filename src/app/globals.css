@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink-50: #f8fafa;
+  --color-ink-300: #c5c6c8;
+  --color-ink-500: #818283;
+  --color-ink-600: #4f5052;
+  --color-ink-800: #2b272b;
+  --color-ink-900: #0d0e10;
+
+  --color-blue-200: #b0ccf4;
+  --color-blue-500: #518aed;
+  --color-blue-700: #375da1;
+  --color-blue-900: #2d4369;
+
+  --color-red-200: #e39684;
+  --color-red-500: #ed5158;
+  --color-red-700: #a1373c;
+  --color-red-900: #a51e24;
+
+  --color-green-200: #77aa7b;
+  --color-green-500: #54b661;
+  --color-green-700: #37a145;
+  --color-green-900: #2b5e32;
+
+  --radius-btn: 8px;
+
+  --font-sans: var(--font-roboto), system-ui, sans-serif;
+  --font-ar: var(--font-noto-arabic), var(--font-roboto), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body { background: #f8fafa; color: #0d0e10; }
+
+body { font-family: var(--font-sans); }
+
+[dir="rtl"] body, .ar {
+  font-family: var(--font-ar);
+  line-height: 1.55;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes crn-pulse { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+.crn-pulse { animation: crn-pulse 2.4s ease-in-out infinite; }
+
+@keyframes crn-fade { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+.crn-fade { animation: crn-fade .35s ease-out both; }
+
+:focus-visible {
+  outline: 2px solid #375da1;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.crn-divider {
+  background-image: radial-gradient(circle, #c5c6c8 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-repeat: repeat-x;
+  background-position: center;
+  height: 8px;
+}
+
+.crn-card {
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.crn-card:hover {
+  transform: translateY(-1px);
+  border-color: #b0ccf4;
+  box-shadow: 0 6px 20px -12px rgba(45, 67, 105, .25);
+}
+
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+
+.crn-input {
+  width: 100%;
+  height: 44px;
+  background: #fff;
+  border: 1px solid #c5c6c8;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 14.5px;
+  color: #0d0e10;
+}
+.crn-input:hover { border-color: #b0ccf4; }
+.crn-input:focus {
+  outline: none;
+  border-color: #375da1;
+  box-shadow: 0 0 0 3px rgba(55, 93, 161, .15);
 }
