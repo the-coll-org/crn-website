@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "Read(//private/tmp/crn-design/**)",
+      "Bash(tar -xf design)",
+      "Bash(rm design *)",
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --app --eslint --src-dir --turbopack --import-alias \"@/*\" --use-npm --yes)"
+    ]
+  }
+}
